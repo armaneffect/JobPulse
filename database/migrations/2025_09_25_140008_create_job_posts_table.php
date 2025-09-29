@@ -15,13 +15,12 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('companie_id')->constrained()->onDelete('cascade'); // কোন কোম্পানি পোস্ট করেছে
-
             $table->string('title');          // Job Title
             $table->text('description');      // Job Description
             $table->string('location');       // Job Location
-            $table->string('type');           // Job Type
-            $table->integer('salary_min')->nullable(); // Salary
-            $table->integer('salary_max')->nullable(); // Salary
+            $table->string('type')->nullable();           // Job Type
+            $table->integer('min_salary')->nullable(); // Salary
+            $table->integer('max_salary')->nullable(); // Salary
             $table->date('last_date')->nullable(); // Apply Last Date
 
             $table->timestamps();

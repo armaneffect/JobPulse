@@ -65,33 +65,37 @@
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {{-- Placeholder for Loop --}}
-                        @for ($i = 0; $i < 6; $i++)
-                        <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                        @foreach ($jobPosts as $jobPost)
+
+                           <div class="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
                             <div class="flex items-start mb-4">
                                 <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mr-4">
                                     {{-- Placeholder for company logo --}}
-                                    <img src="https://placehold.co/48x48/e2e8f0/64748b?text=Logo" alt="Company Logo" class="rounded-full">
+                                    <img src="{{ $jobPost->companie->logo ? asset($jobPost->companie->logo) : 'https://placehold.co/48x48/e2e8f0/64748b?text='.substr($jobPost->companie->name, 0, 1) }}" alt="Company Logo" class="rounded-full">
                                 </div>
                                 <div>
-                                    <h3 class="text-xl font-bold text-gray-900">Senior Laravel Developer</h3>
-                                    <p class="text-gray-600">Innovate Inc.</p>
+                                    <h3 class="text-xl font-bold text-gray-900">{{ $jobPost->title }}</h3>
+                                    <p class="text-gray-600">{{ $jobPost->companie->name }}</p>
                                 </div>
                             </div>
-                            <p class="text-gray-700 mb-4">We are looking for an experienced Laravel developer to join our growing team...</p>
+                            <p class="text-gray-700 mb-4 line-clamp-3 " style="white-space: normal;">{{ $jobPost->description }}</p>
                             <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="bg-indigo-100 text-indigo-700 text-sm font-medium px-3 py-1 rounded-full">PHP</span>
-                                <span class="bg-indigo-100 text-indigo-700 text-sm font-medium px-3 py-1 rounded-full">Laravel</span>
-                                <span class="bg-indigo-100 text-indigo-700 text-sm font-medium px-3 py-1 rounded-full">MySQL</span>
+                                @foreach ($jobPost->requireds as $requirement)
+                                    <span class="bg-indigo-100 text-indigo-700 text-sm font-medium px-3 py-1 rounded-full">{{ $requirement->name }}</span>
+                                @endforeach
                             </div>
                             <div class="flex justify-between items-center text-gray-600">
                                 <span class="flex items-center">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                                    Dhaka, Bangladesh
+                                  {{$jobPost->location_name}} , Bangladesh
                                 </span>
-                                <span class="font-semibold text-indigo-600">$80k - $120k</span>
+                                <span class="font-semibold text-indigo-600">৳ {{ $jobPost->min_salary }} - ৳ {{ $jobPost->max_salary }}</span>
                             </div>
                         </div>
-                        @endfor
+
+                        @endforeach
+                        {{-- End Placeholder for Loop --}}
+
                     </div>
 
                     <div class="text-center mt-12">
